@@ -77,16 +77,19 @@ def app(environ=None, start_response=None, *args, **kwargs):
 application = app
 
 
-import streamlit as st
-import config
-from ui.styles import apply_custom_styles
-from ui.views.dashboard import render_dashboard_view
-from ui.views.upload import render_upload_view
-from ui.views.generate import render_generate_view
-from ui.views.comparison import render_comparison_view
-from ui.views.privacy import render_privacy_view
-from ui.views.ml_eval import render_ml_eval_view
-from ui.views.reports import render_reports_view
+try:
+    import streamlit as st
+    import config
+    from ui.styles import apply_custom_styles
+    from ui.views.dashboard import render_dashboard_view
+    from ui.views.upload import render_upload_view
+    from ui.views.generate import render_generate_view
+    from ui.views.comparison import render_comparison_view
+    from ui.views.privacy import render_privacy_view
+    from ui.views.ml_eval import render_ml_eval_view
+    from ui.views.reports import render_reports_view
+except ImportError:
+    st = None
 
 def init_session_state():
     """Initializes global state variables across multi-page navigation."""
@@ -161,6 +164,9 @@ SynData AI / Research workspace
         )
 
 def main():
+    if st is None:
+        print("Streamlit is required to run the SynData AI interface.")
+        return
     st.set_page_config(
         page_title="SynData AI - Synthetic Data Platform",
         page_icon="🧬",
